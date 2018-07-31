@@ -18,5 +18,8 @@
   * Unknown errors appearing on Polkadot Client Node after starting Polkadot-JS Apps
     * Example: 
       * `Unknown error: Error(Client(NoValueForKey([94, 75, ..., 10, 128])), State { next_error: None, backtrace: InternalBacktrace { backtrace: None } })` appears in Polkadot Client Node terminal logs each time you click the Extrinsics or Accounts tabs in the Polkadot-JS Apps (polkadot-js/apps) UI at localhost:3000
-    * Solution: 
+    * **Solution**
       * Value of User Account is not found to exist as an entry corresponding to the Key of balance or accountIndex in the state of the Polkadot Client Node when the Polkadot-JS Apps UI queries the state.
+  * After creating a Proposal(s) with Polkadot-JS Apps (i.e. http://localhost:3000/#/extrinsics Extrinsics tab > Select Account "ALICE", Select from extrinsic section "democracy", Select submit the following extrinsic "propose(proposal, value)", Select proposal: Proposal (section) of "consensus", Select proposal: Proposal (extrinsic) of "setCode(code)", Drag-and-drop into code: Code section a file containing some text, Enter value: Balance of at least "10", Click "Submit Transaction", Clicking "Sign and Submit" in confirmation modal window) and then querying the state of the Polkadot Client Node for the list of Proposals (i.e. http://localhost:3000/#/storage Storage tab > Select query storage area "democracy", Select with storage key "proposals()", Click "+" button) it returns `unknown`
+    * **Solution**
+      * Temporarily increase the voting period at [Line 332 of paritytech/polkadot/substrate/runtime/democracy/src/lib.rs](https://github.com/paritytech/polkadot/blob/master/substrate/runtime/democracy/src/lib.rs#L332) to `voting_period: T::BlockNumber::sa(1000000000000),` so that proposals do not expire before you query or vote on them
