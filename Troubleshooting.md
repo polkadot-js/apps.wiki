@@ -18,5 +18,5 @@
   * Unknown errors appearing on Polkadot Client Node after starting Polkadot-JS Apps
     * Example: 
       * `Unknown error: Error(Client(NoValueForKey([94, 75, ..., 10, 128])), State { next_error: None, backtrace: InternalBacktrace { backtrace: None } })` appears in Polkadot Client Node terminal logs each time you click the Extrinsics or Accounts tabs in the Polkadot-JS Apps (polkadot-js/apps) UI at localhost:3000
-  * Solution: 
-    * Value of User Account is not found to exist as an entry corresponding to the Key of balance or accountIndex in the state of the Polkadot Client Node when the Polkadot-JS Apps UI queries the state.
+    * Solution: 
+      * Value of User Account is not found to exist as an entry corresponding to the Key of balance or accountIndex in the state of the Polkadot Client Node when the Polkadot-JS Apps UI queries the state.
