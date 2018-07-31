@@ -1,0 +1,22 @@
+* **Problem**
+  * Database corruption errors encountered when trying to start a [Polkadot Client Node](https://github.com/paritytech/polkadot)
+    * Example
+      * `DB corrupted: Invalid argument: You have to open all column families. Column families not opened: col3, col4, col5, col0, col1, col6, attempting repair Error: Backend error: Received null column family handle from DB.`
+    * **Solution** <a id="delete-database-files"></a>
+      * Delete Polkadot database files (i.e. in the db folder) for the chain (i.e. development, krummelanke, etc) you are trying to use:
+        * If using macOS and using Development chain specification `./target/debug/polkadot --chain=dev` (where only a single node is required to generate blocks) then just delete the contents of /Users/Me/Library/Application Support/Polkadot/chains/development/db, then restart the Polkadot Client Node
+        * If when starting the Polkadot Client you were passing the `-d` or `--base-path` option with a custom location (i.e. `-d /tmp/alice`) to store the database files, then delete the contents of that directory (i.e. `rm -rf /tmp/alice*/ && rm -rf /tmp/bob*/`)
+  * No new blocks being generated
+    * Example
+      * If it repeatedly displays `Idle (0 peers), best: #500 (...)` but the value of `#500` does not increment to `#501`
+    * **Solution**
+      * If you're using Local chain specification `./target/debug/polkadot --chain=local --validator --key Alice -d /tmp/alice`, then ensure you're running a second node too. See [Local Two-node Testnet](https://github.com/paritytech/polkadot#2-local-two-node-testnet)
+      * [Delete Polkadot database files](#delete-database-files)
+  * Unable to connect to the remote PoC-2 Polkadot Client Node using Websockets connection when passing the WS_URL parameter when launching the Polkadot-JS Apps entry point with `WS_URL=wss://poc-2.polkadot.io:9944 yarn run start` and trying to access the application at http://localhost:3000
+    * **Solution**
+      * If you're using macOS try killing webpack-serve with `killall webpack-serve`, and then restart
+  * Unknown errors appearing on Polkadot Client Node after starting Polkadot-JS Apps
+    * Example: 
+      * `Unknown error: Error(Client(NoValueForKey([94, 75, ..., 10, 128])), State { next_error: None, backtrace: InternalBacktrace { backtrace: None } })` appears in Polkadot Client Node terminal logs each time you click the Extrinsics or Accounts tabs in the Polkadot-JS Apps (polkadot-js/apps) UI at localhost:3000
+  * Solution: 
+    * Value of User Account is not found to exist as an entry corresponding to the Key of balance or accountIndex in the state of the Polkadot Client Node when the Polkadot-JS Apps UI queries the state.
