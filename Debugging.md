@@ -40,4 +40,4 @@
 {id: 274, jsonrpc: "2.0", method: "author_submitExtrinsic", params: [{0: "0x123456"}]}
 {jsonrpc: "2.0", result: "0x789", id: 274}
 ```
-    * Note: If you then navigate to the "RPC" tab, the result of the query will be shown
+  * Note: If you then navigate to the "RPC" tab, the result of the query will be shown
