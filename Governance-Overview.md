@@ -57,3 +57,6 @@
 
   * **Referendum Launch Period**
     * TODO
+
+* Additional Reading
+  * Polkadot Wiki Governance Overview - https://github.com/paritytech/polkadot/wiki/Governance
