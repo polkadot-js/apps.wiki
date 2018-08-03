@@ -23,3 +23,6 @@
   * After creating a Proposal(s) with Polkadot-JS Apps (i.e. http://localhost:3000/#/extrinsics Extrinsics tab > Select Account "ALICE", Select from extrinsic section "democracy", Select submit the following extrinsic "propose(proposal, value)", Select proposal: Proposal (section) of "consensus", Select proposal: Proposal (extrinsic) of "setCode(code)", Drag-and-drop into code: Code section a file containing some text, Enter value: Balance of at least "10", Click "Submit Transaction", Clicking "Sign and Submit" in confirmation modal window) and then querying the state of the Polkadot Client Node for the list of Proposals (i.e. http://localhost:3000/#/storage Storage tab > Select query storage area "democracy", Select with storage key "proposals()", Click "+" button) it returns `unknown`
     * **Solution**
       * Temporarily increase the voting period at [Line 332 of paritytech/polkadot/substrate/runtime/democracy/src/lib.rs](https://github.com/paritytech/polkadot/blob/master/substrate/runtime/democracy/src/lib.rs#L332) to `voting_period: T::BlockNumber::sa(1000000000000),` so that proposals do not expire before you query or vote on them
+  * Missing dependency or unable to build
+    * **Solution**
+      * Kill all webpack-serve tasks in Activity Monitor `killall webpack-serve`
