@@ -50,4 +50,4 @@
       . It decodes the address using bs58 and blake2b to regenerate the publicKey, runs `createPair` that re-encodes the publicKey to an address and creates a pair object with various methods (i.e. `.decodePkcs8`, `.isLocked`, etc) and updates a map of indexed KeyringPairMap.
       Then `available.account[json.address] = json;` updates the state stored in the wrapper @polkadot/ui-keyring (i.e. state.available.account['5xxx'] = {"address":"",...}).
       And the `createOptions(state)` resets the `options` property of `state` (i.e. `state.options`) whose value is an object with attributes such as `accounts` of type Array.
-      It updates `state.available.account[address] with an object containing information from the util-keyring memory if it exists, and updates state.options.account and state.options.testing each with an array of accounts that have `isTesting` set to true or false. 
+      It updates `state.available.account[address]` with an object containing information from the util-keyring memory if it exists, and updates state.options.account and state.options.testing each with an array of accounts that have `isTesting` set to true or false. 
