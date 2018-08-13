@@ -26,3 +26,28 @@
   * Missing dependency or unable to build
     * **Solution**
       * Kill all webpack-serve tasks in Activity Monitor `killall webpack-serve`
+  * Broken pipe when building Docker container that downloads and compiles Polkadot
+```
+docker-compose up --force-recreate --build;
+
+Cloning into 'polkadot'...
+v0.2.3
+From https://github.com/paritytech/polkadot
+ * [new tag]         v0.2.3     -> v0.2.3
+warning: refname 'v0.2.3' is ambiguous.
+Switched to branch 'v0.2.3'
+...
+*** Building wasm binaries in polkadot/parachain/test-chains/basic_add
+...
+Downloading bitflags v0.7.0
+...
+   Compiling multiaddr v0.3.0 (https://github.com/tomaka/libp2p-rs?branch=polkadot-2#725f9f78)
+packet_write_wait: Connection to 175.104.142.182 port 22: Broken pipe
+```
+    * **Solution**
+      * Create and ~/.ssh/config file (i.e. `touch ~/.ssh/config`) with the following contents
+```
+Host *
+  ServerAliveInterval 30
+  ServerAliveCountMax 5
+```
