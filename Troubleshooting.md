@@ -44,6 +44,8 @@ Downloading bitflags v0.7.0
    Compiling multiaddr v0.3.0 (https://github.com/tomaka/libp2p-rs?branch=polkadot-2#725f9f78)
 packet_write_wait: Connection to 175.104.142.182 port 22: Broken pipe
 ```
+*
+  *
     * **Solution**
       * Create and ~/.ssh/config file (i.e. `touch ~/.ssh/config`) with the following contents
 ```
