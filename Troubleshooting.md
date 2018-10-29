@@ -1,37 +1,26 @@
 * **Problem**
   * Test Accounts not appearing in the UI
-  * **Solution**
-    * Test Accounts (i.e. Alice, Bob, etc) with 1.152E test DOTs should be working in the current "next" branch of polkadot-js/apps. Locally run paritytech/substrate using their "master" branch. Then locally run polkadot-js/apps using the "next" branch. Go to http://localhost:3000 in your web browser and go to the "Settings" menu tab http://localhost:3000/#/settings and change the value of "remote node/endpoint to connect to" to be "Local Node (127.0.0.1:9944)". The browser should refresh. Now go to the "Extrinsics" menu tab http://localhost:3000/#/extrinsics and the "using the selected account" drop-down selection box should contain the Test Accounts 
+    * **Solution**
+      * Test Accounts (i.e. Alice, Bob, etc) with 1.152E test DOTs should be working in the current "next" branch of polkadot-js/apps. Locally run paritytech/substrate using their "master" branch. Then locally run polkadot-js/apps using the "next" branch. Go to http://localhost:3000 in your web browser and go to the "Settings" menu tab http://localhost:3000/#/settings and change the value of "remote node/endpoint to connect to" to be "Local Node (127.0.0.1:9944)". The browser should refresh. Now go to the "Extrinsics" menu tab http://localhost:3000/#/extrinsics and the "using the selected account" drop-down selection box should contain the Test Accounts 
 Unfortunately at the moment (29 October 2018) you will encounter errors such as `ERROR: Unimplemented type '::Type' requested. No renderer exists` because new Compacts encoding recently introduced into paritytech/substrate are breaking the metadata parsing in the front-end (such as BlockNumber, Balance, Nonce). The following PR is to resolve the matter in the API https://github.com/polkadot-js/api/pull/358, however further changes to Apps will still be required.
-* **Problem**
+
   * Database corruption errors encountered when trying to start a [Substrate Node](https://github.com/paritytech/substrate)
     * Example
-```
-$ ./target/debug/substrate --dev
-2018-10-29 08:43:25 Substrate Node
-2018-10-29 08:43:25   version 0.1.0-5c693b36-x86_64-macos
-2018-10-29 08:43:25   by Parity Technologies, 2017, 2018
-2018-10-29 08:43:25 Chain specification: Development
-2018-10-29 08:43:25 Node name: best-doctor-1381
-2018-10-29 08:43:25 Roles: FULL
-2018-10-29 08:43:26 Initialising Genesis block/state (state: 0xd9db…b413, header-hash: 0x1b3c…09c2)
-Error: UnknownBlock: Unknown block Hash(0x32ac989faa43a633ff8b61ec1f22644448fa5eac96acd3400599c3b95b6b4742)
-```
-*
-  *
-    * **Solution** <a id="delete-database-files-substrate"></a>
-      * Delete Substrate database files (i.e. in the db folder) for the chain (i.e. development, krummelanke, etc) you are trying to use:
-```
-substrate purge-chain --help
-```
+	```
+	$ ./target/debug/substrate --dev
+	2018-10-29 08:43:25 Substrate Node
+	2018-10-29 08:43:25   version 0.1.0-5c693b36-x86_64-macos
+	2018-10-29 08:43:25   by Parity Technologies, 2017, 2018
+	2018-10-29 08:43:25 Chain specification: Development
+	2018-10-29 08:43:25 Node name: best-doctor-1381
+	2018-10-29 08:43:25 Roles: FULL
+	2018-10-29 08:43:26 Initialising Genesis block/state (state: 0xd9db…b413, header-hash: 0x1b3c…09c2)
+	Error: UnknownBlock: Unknown block Hash(0x32ac989faa43a633ff8b61ec1f22644448fa5eac96acd3400599c3b95b6b4742)
+	```
 
-*
-  *
-    *
-      * Alternative
-```
-rm -rf ~/Library/Application\ Support/Substrate/chains/development/db
-```
+    * **Solution** <a id="delete-database-files-substrate"></a>
+      * Delete Substrate database files (i.e. in the db folder) for the chain (i.e. development, krummelanke, etc) you are trying to use `substrate purge-chain --help`. Alternative `rm -rf ~/Library/Application\ Support/Substrate/chains/development/db`
+
   * Database corruption errors encountered when trying to start a [Polkadot Client Node](https://github.com/paritytech/polkadot)
     * Example
       * `DB corrupted: Invalid argument: You have to open all column families. Column families not opened: col3, col4, col5, col0, col1, col6, attempting repair Error: Backend error: Received null column family handle from DB.`
@@ -60,29 +49,28 @@ rm -rf ~/Library/Application\ Support/Substrate/chains/development/db
     * **Solution**
       * Kill all webpack-serve tasks in Activity Monitor `killall webpack-serve`
   * Broken pipe when building Docker container that downloads and compiles Polkadot
-```
-docker-compose up --force-recreate --build;
+	```
+	docker-compose up --force-recreate --build;
 
-Cloning into 'polkadot'...
-v0.2.3
-From https://github.com/paritytech/polkadot
- * [new tag]         v0.2.3     -> v0.2.3
-warning: refname 'v0.2.3' is ambiguous.
-Switched to branch 'v0.2.3'
-...
-*** Building wasm binaries in polkadot/parachain/test-chains/basic_add
-...
-Downloading bitflags v0.7.0
-...
-   Compiling multiaddr v0.3.0 (https://github.com/tomaka/libp2p-rs?branch=polkadot-2#725f9f78)
-packet_write_wait: Connection to 175.104.142.182 port 22: Broken pipe
-```
-*
-  *
+	Cloning into 'polkadot'...
+	v0.2.3
+	From https://github.com/paritytech/polkadot
+	 * [new tag]         v0.2.3     -> v0.2.3
+	warning: refname 'v0.2.3' is ambiguous.
+	Switched to branch 'v0.2.3'
+	...
+	*** Building wasm binaries in polkadot/parachain/test-chains/basic_add
+	...
+	Downloading bitflags v0.7.0
+	...
+	   Compiling multiaddr v0.3.0 (https://github.com/tomaka/libp2p-rs?branch=polkadot-2#725f9f78)
+	packet_write_wait: Connection to 175.104.142.182 port 22: Broken pipe
+	```
+
     * **Solution**
       * Create and ~/.ssh/config file (i.e. `touch ~/.ssh/config`) with the following contents
-```
-Host *
-  ServerAliveInterval 30
-  ServerAliveCountMax 5
-```
+ ```
+ Host *
+   ServerAliveInterval 30
+   ServerAliveCountMax 5
+ ```
