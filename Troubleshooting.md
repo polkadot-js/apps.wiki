@@ -22,6 +22,10 @@ Error: UnknownBlock: Unknown block Hash(0x32ac989faa43a633ff8b61ec1f22644448fa5e
     * **Solution** <a id="delete-database-files-substrate"></a>
       * Delete Substrate database files (i.e. in the db folder) for the chain (i.e. development, krummelanke, etc) you are trying to use:
 ```
+substrate purge-chain --help
+```
+      * Alternative
+```
 rm -rf ~/Library/Application\ Support/Substrate/chains/development/db
 ```
   * Database corruption errors encountered when trying to start a [Polkadot Client Node](https://github.com/paritytech/polkadot)
