@@ -12,6 +12,8 @@ $ ./target/debug/substrate --dev
 2018-10-29 08:43:26 Initialising Genesis block/state (state: 0xd9db…b413, header-hash: 0x1b3c…09c2)
 Error: UnknownBlock: Unknown block Hash(0x32ac989faa43a633ff8b61ec1f22644448fa5eac96acd3400599c3b95b6b4742)
 ```
+*
+  *
     * **Solution** <a id="delete-database-files-substrate"></a>
       * Delete Substrate database files (i.e. in the db folder) for the chain (i.e. development, krummelanke, etc) you are trying to use:
 ```
