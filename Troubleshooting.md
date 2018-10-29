@@ -1,8 +1,9 @@
 * **Problem**
   * Test Accounts not appearing in the UI
+  * **Solution**
     * Test Accounts (i.e. Alice, Bob, etc) with 1.152E test DOTs should be working in the current "next" branch of polkadot-js/apps. Locally run paritytech/substrate using their "master" branch. Then locally run polkadot-js/apps using the "next" branch. Go to http://localhost:3000 in your web browser and go to the "Settings" menu tab http://localhost:3000/#/settings and change the value of "remote node/endpoint to connect to" to be "Local Node (127.0.0.1:9944)". The browser should refresh. Now go to the "Extrinsics" menu tab http://localhost:3000/#/extrinsics and the "using the selected account" drop-down selection box should contain the Test Accounts 
 Unfortunately at the moment (29 October 2018) you will encounter errors such as `ERROR: Unimplemented type '::Type' requested. No renderer exists` because new Compacts encoding recently introduced into paritytech/substrate are breaking the metadata parsing in the front-end (such as BlockNumber, Balance, Nonce). The following PR is to resolve the matter in the API https://github.com/polkadot-js/api/pull/358, however further changes to Apps will still be required.
-
+* **Problem**
   * Database corruption errors encountered when trying to start a [Substrate Node](https://github.com/paritytech/substrate)
     * Example
 ```
