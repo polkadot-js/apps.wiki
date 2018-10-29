@@ -1,4 +1,22 @@
 * **Problem**
+  * Database corruption errors encountered when trying to start a [Substrate Node](https://github.com/paritytech/substrate)
+    * Example
+```
+$ ./target/debug/substrate --dev
+2018-10-29 08:43:25 Substrate Node
+2018-10-29 08:43:25   version 0.1.0-5c693b36-x86_64-macos
+2018-10-29 08:43:25   by Parity Technologies, 2017, 2018
+2018-10-29 08:43:25 Chain specification: Development
+2018-10-29 08:43:25 Node name: best-doctor-1381
+2018-10-29 08:43:25 Roles: FULL
+2018-10-29 08:43:26 Initialising Genesis block/state (state: 0xd9db…b413, header-hash: 0x1b3c…09c2)
+Error: UnknownBlock: Unknown block Hash(0x32ac989faa43a633ff8b61ec1f22644448fa5eac96acd3400599c3b95b6b4742)
+```
+    * **Solution** <a id="delete-database-files-substrate"></a>
+      * Delete Substrate database files (i.e. in the db folder) for the chain (i.e. development, krummelanke, etc) you are trying to use:
+```
+rm -rf ~/Library/Application\ Support/Substrate/chains/development/db
+```
   * Database corruption errors encountered when trying to start a [Polkadot Client Node](https://github.com/paritytech/polkadot)
     * Example
       * `DB corrupted: Invalid argument: You have to open all column families. Column families not opened: col3, col4, col5, col0, col1, col6, attempting repair Error: Backend error: Received null column family handle from DB.`
