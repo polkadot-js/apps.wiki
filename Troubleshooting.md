@@ -24,6 +24,10 @@ Error: UnknownBlock: Unknown block Hash(0x32ac989faa43a633ff8b61ec1f22644448fa5e
 ```
 substrate purge-chain --help
 ```
+
+*
+  *
+    *
       * Alternative
 ```
 rm -rf ~/Library/Application\ Support/Substrate/chains/development/db
