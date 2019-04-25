@@ -6,11 +6,14 @@ In Substrate repo:
 * Fetch that branch i.e. `git fetch origin v1:v1 && git checkout v1`
 * Build Substrate, purge the chain and run Substrate `scripts/build.sh && cargo build && cargo run -- purge-chain --dev && cargo run --release -- --dev
 
-### Updating Polkadot-JS API with new Metadata version
+### How serialisation and deserialisation of Substrate Metadata works...
 
 * Metadata is returned as a hexadecimal value that has been serialized by the Substrate node in response to each JSON RPC request. On the Rust side, the codec types and primitive types are implemented via the [parity-codec](https://github.com/paritytech/parity-codec)
 * Deserialize the response using the [types](https://github.com/polkadot-js/api/tree/master/packages/types) package in Polkadot-JS via the SCALE codec.
-* Convert into JavaScript
+
+### Updating Polkadot-JS API with new Metadata version
+
+* TODO
 
 ### Import changes from Polkadot-JS API into Polkadot-JS Apps
 
