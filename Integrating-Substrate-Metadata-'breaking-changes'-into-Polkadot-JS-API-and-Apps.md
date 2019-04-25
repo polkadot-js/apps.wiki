@@ -4,7 +4,10 @@
 
 In Substrate repo:
 * Fetch that branch i.e. `git fetch origin v1:v1 && git checkout v1`
-* Build Substrate, purge the chain and run Substrate `scripts/build.sh && cargo build && cargo run -- purge-chain --dev && cargo run --release -- --dev
+* Build Substrate, purge the chain and run Substrate
+```
+scripts/build.sh && cargo build && cargo run -- purge-chain --dev && cargo run --release -- --dev
+```
 
 ### How serialisation and deserialisation of Substrate Metadata works...
 
