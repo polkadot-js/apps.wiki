@@ -1,0 +1,21 @@
+### Build the latest Substrate master
+
+* Ask an owner/maintainer of https://github.com/paritytech/substrate what branch includes the breaking changes that are to be merged into the master branch
+
+In Substrate repo:
+* Fetch that branch i.e. `git fetch origin v1:v1 && git checkout v1`
+* Build Substrate, purge the chain and run Substrate `scripts/build.sh && cargo build && cargo run -- purge-chain --dev && cargo run --release -- --dev
+
+### Import changes from Polkadot-JS API into Polkadot-JS Apps
+
+In Polkadot-JS API repo: 
+* Fetch the branch that incorporates Substrate metadata changes (i.e. `git fetch origin am-blake2:am-blake2 && git checkout am-blake2`). Example: https://github.com/polkadot-js/api/pull/857
+* Manually copy over folders in api/packages over to polkadot-js/apps/node_modules/@polkadot/api/packages
+
+In Polkadot-JS Apps repo:
+* Use Lerna (instead of Yarn) to install dependencies and run Polkadot JS-Apps (since we want to use the local dependencies in the packages folder instead of fetching them from NPM)
+```
+lerna bootstrap;
+yarn run start
+```
+* Using this approach you may still make further edits to the Polkadot-JS API package dependencies using TypeScript in the Polkadot-JS Apps repository. Ensure that you copy relevant changes back to the original Polkadot-JS API repository afterwards.
