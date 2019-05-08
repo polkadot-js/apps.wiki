@@ -24,8 +24,17 @@ cargo run --release -- --dev
 ### Import changes from Polkadot-JS API into Polkadot-JS Apps
 
 In Polkadot-JS API repo: 
-* Fetch the branch that incorporates Substrate metadata changes (i.e. `git fetch origin am-blake2:am-blake2 && git checkout am-blake2`). Example: https://github.com/polkadot-js/api/pull/857
-* Manually copy over folders in api/packages over to polkadot-js/apps/node_modules/@polkadot/api/packages
+* Fetch the branch that incorporates Substrate metadata changes. Example: https://github.com/polkadot-js/api/pull/857, i.e.
+```
+cd api;
+git fetch origin the-branch-i-want:the-branch-i-want;
+git checkout the-branch-i-want
+yarn build
+```
+* Manually copy over folders that have been built in api/packages over to polkadot-js/apps/node_modules/@polkadot/api/packages, i.e.
+```
+cp ./packages/* ../apps/node_modules/@polkadot/api/
+```
 
 In Polkadot-JS Apps repo:
 * Use Lerna (instead of Yarn) to install dependencies and run Polkadot JS-Apps (since we want to use the local dependencies in the packages folder instead of fetching them from NPM)
