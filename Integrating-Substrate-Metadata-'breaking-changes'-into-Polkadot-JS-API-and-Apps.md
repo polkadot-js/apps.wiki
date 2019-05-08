@@ -33,7 +33,7 @@ yarn build
 ```
 * Manually copy over folders that have been built in api/packages over to polkadot-js/apps/node_modules/@polkadot/api/packages, i.e.
 ```
-cp ./packages/* ../apps/node_modules/@polkadot/api/
+cp -r ./packages/api/build/* ../apps/node_modules/@polkadot/api/
 ```
 
 In Polkadot-JS Apps repo:
